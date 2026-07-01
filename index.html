@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlantic Fitness — Tiverton, RI | Concept Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#0b2540; --steel:#14385f; --red:#c8352b; --sand:#f0ede4;
+    --ink:#0b2540; --gray:#54626f; --line:#dfe3e6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Source Sans 3',sans-serif;color:var(--ink);background:#fff;line-height:1.65;}
+  h1,h2,h3{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:0.02em;line-height:1.05;text-transform:uppercase;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 32px;}
+  .concept-banner{background:var(--red);color:#fff;text-align:center;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;padding:9px 12px;font-weight:700;}
+  header{padding:26px 0;}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Anton';font-size:1.5rem;color:var(--deep);}
+  .logo span{color:var(--red);}
+  .nav-links{display:flex;gap:32px;font-size:0.9rem;font-weight:600;color:var(--gray);}
+  .nav-links a:hover{color:var(--red);}
+  .btn{display:inline-block;background:var(--red);color:#fff;padding:14px 30px;font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.03em;border-radius:2px;}
+  .btn:hover{background:var(--deep);}
+  .btn-outline{border:2px solid #fff;color:#fff;padding:12px 28px;font-weight:700;font-size:0.85rem;text-transform:uppercase;}
+  .btn-outline:hover{background:#fff;color:var(--deep);}
+
+  .hero{background:linear-gradient(160deg,var(--deep),var(--steel));color:#fff;padding:90px 0 110px;position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;bottom:0;left:0;right:0;height:120px;background:
+    linear-gradient(0deg, rgba(255,255,255,0.06), transparent);}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;position:relative;z-index:1;}
+  .eyebrow{color:#8fb8e0;font-size:0.85rem;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;margin-bottom:16px;}
+  .hero h1{font-size:3.6rem;margin-bottom:20px;}
+  .hero p.lede{color:#c3d3e2;max-width:460px;margin-bottom:34px;font-size:1.06rem;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .amenity-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .amenity{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:22px;text-align:center;}
+  .amenity b{display:block;font-family:'Anton';font-size:1.15rem;color:#fff;margin-bottom:4px;}
+  .amenity span{font-size:0.78rem;color:#a9c1d8;text-transform:uppercase;letter-spacing:0.04em;}
+
+  section{padding:96px 0;}
+  .section-head{max-width:600px;margin:0 auto 54px;text-align:center;}
+  .section-head .eyebrow{color:var(--red);}
+  .section-head h2{font-size:2.4rem;color:var(--deep);}
+  .section-head p{color:var(--gray);margin-top:14px;}
+
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .feature{border:1px solid var(--line);border-radius:12px;padding:30px 24px;}
+  .feature h3{font-family:'Source Sans 3';font-weight:700;font-size:1rem;text-transform:none;margin-bottom:10px;color:var(--deep);}
+  .feature p{color:var(--gray);font-size:0.9rem;}
+  .feature .mark{width:38px;height:38px;background:var(--sand);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--red);font-family:'Anton';margin-bottom:16px;}
+
+  .hospitality{background:var(--sand);border-radius:18px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .hospitality h2{font-size:2.1rem;color:var(--deep);margin-bottom:16px;}
+  .hospitality p{color:var(--gray);margin-bottom:18px;}
+  .hosp-visual{aspect-ratio:1/1;border-radius:14px;background:linear-gradient(135deg,var(--deep),var(--steel));display:flex;align-items:center;justify-content:center;}
+  .hosp-visual span{font-family:'Anton';color:#fff;font-size:1.4rem;text-align:center;padding:30px;border:2px solid rgba(255,255,255,0.3);border-radius:50%;width:70%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;}
+
+  .visit{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .visit-card{border:2px solid var(--deep);border-radius:12px;padding:28px;}
+  .visit-card h3{font-family:'Source Sans 3';font-weight:700;font-size:0.95rem;color:var(--red);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:10px;}
+  .visit-card p{color:var(--gray);font-size:0.92rem;}
+
+  .cta{background:var(--deep);color:#fff;text-align:center;padding:96px 0;}
+  .cta h2{font-size:2.6rem;margin-bottom:16px;}
+  .cta p{max-width:480px;margin:0 auto 30px;color:#c3d3e2;}
+
+  footer{padding:36px 0;border-top:1px solid var(--line);}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:0.86rem;color:var(--gray);}
+  .credit b{color:var(--red);font-weight:700;}
+
+  @media(max-width:860px){
+    .hero-grid,.hospitality{grid-template-columns:1fr;}
+    .hero h1{font-size:2.5rem;}
+    .features{grid-template-columns:repeat(2,1fr);}
+    .visit{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .hospitality{padding:34px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="concept-banner">Concept Design — Not the Live Atlantic Fitness Site — Presented by The Switchboard Company</div>
+
+<header class="wrap">
+  <nav>
+    <div class="logo">ATLANTIC <span>FITNESS</span></div>
+    <div class="nav-links">
+      <a href="#amenities">Amenities</a>
+      <a href="#hospitality">Our Story</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a href="#visit" class="btn">Plan a Visit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Tiverton, Rhode Island</div>
+      <h1>The Widest Range<br>of Equipment.<br>The Warmest Welcome.</h1>
+      <p class="lede">Full basketball court, indoor track, boxing space, and the deepest equipment lineup around — all wrapped in the kind of hospitality that makes people stay members for years.</p>
+      <div class="hero-actions">
+        <a href="#amenities" class="btn">Explore Amenities</a>
+        <a href="#visit" class="btn-outline">Get Directions</a>
+      </div>
+    </div>
+    <div class="amenity-grid">
+      <div class="amenity"><b>Court</b><span>Basketball</span></div>
+      <div class="amenity"><b>Track</b><span>Indoor Running</span></div>
+      <div class="amenity"><b>Boxing</b><span>Training Space</span></div>
+      <div class="amenity"><b>Full Gym</b><span>Widest Equipment</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="amenities">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What's Here</div>
+      <h2>One Membership. Every Way to Train.</h2>
+      <p>Most gyms make you choose between cardio, strength, and sport. Atlantic Fitness gives you all three under one roof.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="mark">01</div><h3>Full Equipment Floor</h3><p>The widest array of strength and cardio equipment of any gym in the area.</p></div>
+      <div class="feature"><div class="mark">02</div><h3>Basketball Court</h3><p>A full court for pickup games, leagues, or shooting around after a lift.</p></div>
+      <div class="feature"><div class="mark">03</div><h3>Indoor Track</h3><p>Year-round running and walking, rain or shine, hot or cold.</p></div>
+      <div class="feature"><div class="mark">04</div><h3>Boxing Space</h3><p>A dedicated area for bag work, pad work, and boxing-based conditioning.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hospitality">
+  <div class="wrap">
+    <div class="hospitality">
+      <div>
+        <div class="eyebrow" style="color:var(--red);font-size:0.85rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;margin-bottom:14px;">What Sets Us Apart</div>
+        <h2>Hospitality First</h2>
+        <p>Atlantic Fitness was built around the idea that a gym should feel like a place you're happy to walk into — staff who know your name, a facility that's genuinely maintained, and enough variety that nobody gets bored.</p>
+        <a href="#visit" class="btn">Come See For Yourself</a>
+      </div>
+      <div class="hosp-visual"><span>MOST HOSPITALITY<br>IN TIVERTON</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Visit Us</div>
+      <h2>Find Atlantic Fitness</h2>
+    </div>
+    <div class="visit">
+      <div class="visit-card"><h3>Address</h3><p>31 Shove Street<br>Tiverton, RI</p></div>
+      <div class="visit-card"><h3>Facility</h3><p>Full gym, basketball court, indoor track &amp; boxing space</p></div>
+      <div class="visit-card"><h3>Membership</h3><p>Stop by for a tour — see the whole facility before you decide</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Come Train Where Everyone's Welcome</h2>
+    <p>Stop in for a tour of the full facility and see what a membership here actually includes.</p>
+    <a href="#" class="btn">Plan Your Visit</a>
+  </div>
+</div>
+
+<footer class="wrap">
+  <div class="foot-row">
+    <div>Atlantic Fitness — Tiverton, RI</div>
+    <div class="credit">Concept design by <b>The Switchboard Company</b> · switchboardcompany.com</div>
+  </div>
+</footer>
+
+</body>
+</html>
